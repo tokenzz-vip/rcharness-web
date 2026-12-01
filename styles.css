@@ -297,7 +297,7 @@
   .stage-bottom > span { margin-left: 12px; }
 
   #showcase { padding-top: 32px; }
-  .showcase-tabs { display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 4px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .showcase-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 24px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
   .showcase-tabs button { min-height: 40px; padding: 8px 12px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; white-space: nowrap; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
   .showcase-tabs button[aria-selected="true"] { background: var(--surface-raised); border-color: var(--line); color: var(--ink); box-shadow: var(--soft-shadow); }
   .showcase-tabs button:hover { color: var(--ink); }
@@ -306,8 +306,6 @@
   .showcase-frame > .window-chrome { height: 40px; }
   .showcase-image-stage { display: grid; place-items: center; aspect-ratio: 1600 / 1171; }
   .showcase-image-stage img { width: 100%; height: 100%; max-height: 820px; object-fit: contain; }
-  .showcase-image-stage[data-compact="true"] { padding: 32px; }
-  .showcase-image-stage[data-compact="true"] img { width: auto; max-width: 100%; max-height: 640px; height: 100%; }
   .expand-button { position: absolute; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
   .expand-button:hover { background: var(--surface-hover); }
   .showcase-caption { display: flex; justify-content: space-between; gap: 24px; margin-top: 20px; color: var(--muted); font-size: 13px; }
@@ -491,12 +489,10 @@
     .stage-label { left: 20px; top: 20px; font-size: 11px; }
     .stage-bottom { font-size: 11px; }
     #showcase { padding-top: 0; }
-    .showcase-tabs { justify-content: flex-start; margin-bottom: 20px; }
+    .showcase-tabs { margin-bottom: 20px; }
     .showcase-tabs button { min-height: 44px; }
     .showcase-frame { border-radius: 12px; }
     .showcase-image-stage { min-height: 280px; }
-    .showcase-image-stage[data-compact="true"] { padding: 16px; }
-    .showcase-image-stage[data-compact="true"] img { max-height: 360px; }
     .showcase-caption { flex-direction: column; gap: 8px; margin-top: 16px; }
     .switcher-section { grid-template-columns: 1fr; gap: 32px; padding-bottom: 64px; }
     .switcher-preview { padding: 24px 16px; }

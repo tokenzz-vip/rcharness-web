@@ -2,14 +2,8 @@
   'use strict';
 
   const root = document.documentElement;
-  const assetBase = new URL('assets/', document.currentScript.src);
-  const productAssets = {
-    mapping: 'latest/key-mapping.png?v=20261117-chatgpt',
-    harness: 'latest/harness.png?v=20261117-chatgpt',
-    switcher: 'latest/harness-switcher.png?v=20261117-chatgpt',
-    connection: 'latest/connection-voice.png?v=20261117-chatgpt',
-    phrases: 'latest/phrases.png?v=20261117-chatgpt',
-  };
+  const screenshotBase = new URL('assets/latest/', document.currentScript.src);
+  const screenshotVersion = '1.8.0';
   const themeButton = document.querySelector('.theme-toggle');
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   let savedTheme = null;
@@ -18,8 +12,8 @@
     const suffix = root.dataset.theme === 'dark' ? '-dark' : '';
     document.querySelectorAll('img[data-product-screen]').forEach(img => {
       const screen = img.dataset.productScreen;
-      const source = new URL(productAssets[screen] || `${screen}${suffix}.webp?v=20261118-site`, assetBase).href;
-      if (img.getAttribute('src') !== source) img.src = source;
+      const source = new URL(`${screen}${suffix}.webp?v=${screenshotVersion}`, screenshotBase).href;
+      if (img.src !== source) img.src = source;
     });
   }
   function setTheme(theme) {
@@ -226,10 +220,12 @@
 
   const screens = {
     'setup-welcome': { title: '首次使用向导', caption: '首次启动自动引导授权、配对与语音试用，支持暂停后继续', alt: '欢迎页、七步设置进度，以及稍后设置与开始设置按钮' },
+    'setup-voice': { title: '语音快捷键', caption: '选择麦克风与触发方式，并从向导打开已安装的语音工具设置', alt: '语音快捷键设置及微信输入法、豆包输入法与 Chatterfly 设置入口' },
     mapping: { title: '按键映射', caption: '按当前遥控器配置单击、双击与长按，并管理全局按键', alt: '遥控器实物图、按键连线、三种手势与全局按键' },
     harness: { title: '应用 Harness', caption: '管理内置与自定义应用，绑定方案并查看运行状态', alt: 'ChatGPT、Claude、Cursor、DeepSeek、WorkBuddy 与 OpenCode 的方案绑定和启用状态' },
     connection: { title: '连接与语音', caption: '检查按键与语音连接，调整增益并管理虚拟麦克风组件', alt: '遥控器连接、电量、接收设备、增益、测试音与虚拟麦克风组件' },
     phrases: { title: '常用语', caption: '分配五向按键，编辑排序常用语库与两组内容', alt: '五向按键分配、常用语列表和内容 1、内容 2 编辑器' },
+    'shortcut-overview': { title: '查看快捷键', caption: '在浮窗里查看当前方案、全局按键和语音快捷键', alt: 'ChatGPT 方案的按键映射、全局按键及语音快捷键', width: 2200, height: 1260 },
   };
   const tabs = [...document.querySelectorAll('[data-screen]')];
   const screenshot = document.getElementById('showcase-image');
@@ -243,9 +239,10 @@
       item.tabIndex = selected ? 0 : -1;
     });
     screenshot.dataset.productScreen = currentScreen;
+    screenshot.width = screen.width || 2240;
+    screenshot.height = screen.height || 1640;
     syncProductImages();
     screenshot.alt = `${screen.title}：${screen.alt}`;
-    screenshot.closest('.showcase-image-stage').dataset.compact = String(Boolean(screen.compact));
     document.getElementById('showcase-panel').setAttribute('aria-labelledby', tab.id);
     document.getElementById('screen-window-title').textContent = screen.title;
     document.getElementById('screen-caption').textContent = screen.caption;
@@ -268,7 +265,9 @@
   document.getElementById('expand-screenshot')?.addEventListener('click', () => {
     const expanded = document.getElementById('expanded-image');
     expanded.dataset.productScreen = currentScreen;
-    syncProductImages();
+    expanded.src = screenshot.src;
+    expanded.width = screenshot.width;
+    expanded.height = screenshot.height;
     expanded.alt = screenshot.alt;
     document.getElementById('screenshot-dialog').showModal();
   });
